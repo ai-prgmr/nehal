@@ -76,10 +76,10 @@ export default function Header() {
   ];
 
   const imageStylistItems = [
-    { name: "Style Transformation", href: "/image-stylist#transformation", description: "Personal color, silhouette & signature style discovery" },
-    { name: "Wardrobe Redesign", href: "/image-stylist#wardrobe", description: "Closet audits, capsule curations & piece revitalizations" },
-    { name: "Executive & Presence Styling", href: "/image-stylist#coaching", description: "Mindset, presence & executive image elevation" },
-    { name: "Shopping Consulting", href: "/image-stylist#shopping", description: "VIP boutique access & personal styling accompaniment" },
+    { name: "Style Transformation", href: "/image-styling#transformation", description: "Personal color, silhouette & signature style discovery" },
+    { name: "Wardrobe Redesign", href: "/image-styling#wardrobe", description: "Closet audits, capsule curations & piece revitalizations" },
+    { name: "Executive & Presence Styling", href: "/image-styling#coaching", description: "Mindset, presence & executive image elevation" },
+    { name: "Shopping Consulting", href: "/image-styling#shopping", description: "VIP boutique access & personal styling accompaniment" },
   ];
 
   // Close menus on route change
@@ -128,8 +128,8 @@ export default function Header() {
   const allCelebrationHrefs = celebrationCategories.flatMap((item) =>
     item.submenu ? [item.href, ...item.submenu.map((s) => s.href)] : [item.href]
   );
-  const isCelebrationActive = allCelebrationHrefs.some((href) => pathname === href);
-  const isImageStylistActive = pathname === "/image-stylist" || pathname.startsWith("/image-stylist");
+  const isCelebrationActive = pathname === "/celebrations" || allCelebrationHrefs.some((href) => pathname === href);
+  const isImageStylistActive = pathname === "/image-styling" || pathname.startsWith("/image-styling");
 
   return (
     <header className="w-full z-50 bg-silk/95 backdrop-blur-md border-b border-border-main transition-all duration-300 px-6 lg:px-12 py-3.5">
@@ -159,11 +159,11 @@ export default function Header() {
             onMouseLeave={handleImageStylistLeave}
           >
             <Link
-              href="/image-stylist"
+              href="/image-styling"
               className={`flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] font-medium transition-colors py-2 ${isImageStylistActive ? "text-text-primary font-semibold" : "text-text-secondary hover:text-text-primary"
                 }`}
             >
-              <span>Image Stylist</span>
+              <span>Image Styling</span>
               <svg
                 className={`w-3.5 h-3.5 text-text-muted transition-transform duration-200 ${imageStylistOpen ? "rotate-180" : ""}`}
                 fill="none"
@@ -190,7 +190,7 @@ export default function Header() {
                   ))}
                   <div className="pt-2 mt-2 border-t border-border-soft px-4">
                     <Link
-                      href="/image-stylist"
+                      href="/image-styling"
                       className="text-[11px] uppercase tracking-[0.16em] text-text-gold hover:text-text-primary font-medium flex items-center gap-1"
                     >
                       <span>Explore All Styling Programs</span>
@@ -340,6 +340,15 @@ export default function Header() {
                       </Link>
                     );
                   })}
+                  <div className="pt-2 mt-2 border-t border-border-soft px-4">
+                    <Link
+                      href="/celebrations"
+                      className="text-[11px] uppercase tracking-[0.16em] text-text-gold hover:text-text-primary font-medium flex items-center justify-between"
+                    >
+                      <span>Explore All Celebration Collections</span>
+                      <span>→</span>
+                    </Link>
+                  </div>
                 </div>
               </div>
             )}
@@ -353,7 +362,7 @@ export default function Header() {
               : "text-text-secondary hover:text-text-primary"
               }`}
           >
-            NRI Stylist
+            NRI Styling
           </Link>
 
           {/* About */}
@@ -438,7 +447,7 @@ export default function Header() {
                         >
                           <div className="flex items-center gap-2">
                             <span>{item.name}</span>
-                            <span className="text-[9px] uppercase tracking-[0.1em] px-1.5 py-0.5 bg-champagne-light/60 text-text-gold rounded-full font-normal">
+                            <span className="text-[9px] uppercase tracking-widest px-1.5 py-0.5 bg-champagne-light/60 text-text-gold rounded-full font-normal">
                               Submenu
                             </span>
                           </div>
@@ -488,6 +497,15 @@ export default function Header() {
                     </Link>
                   );
                 })}
+                <div className="pt-2 mt-2 border-t border-border-soft px-2">
+                  <Link
+                    href="/celebrations"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block text-xs uppercase tracking-[0.12em] text-text-gold font-medium py-1"
+                  >
+                    View All Celebration Collections →
+                  </Link>
+                </div>
               </div>
             )}
           </div>
@@ -498,7 +516,7 @@ export default function Header() {
               onClick={() => setMobileImageStylistOpen(!mobileImageStylistOpen)}
               className="flex items-center justify-between w-full py-2 text-sm uppercase tracking-[0.14em] font-medium text-text-primary"
             >
-              <span>Image Stylist</span>
+              <span>Image Styling</span>
               <svg
                 className={`w-4 h-4 text-text-muted transition-transform ${mobileImageStylistOpen ? "rotate-180" : ""}`}
                 fill="none"
@@ -521,7 +539,7 @@ export default function Header() {
                   </Link>
                 ))}
                 <Link
-                  href="/image-stylist"
+                  href="/image-styling"
                   onClick={() => setMobileMenuOpen(false)}
                   className="block text-xs uppercase tracking-[0.12em] text-text-gold font-medium pt-1"
                 >

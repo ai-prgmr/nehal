@@ -10,7 +10,7 @@ export default function ProcessSection() {
   return (
     <section className="w-full bg-linear-to-br from-silk via-[#F8F2E7] to-champagne-light py-24 lg:py-32 px-6 lg:px-12 border-b border-border-main overflow-hidden relative">
       {/* Background radial glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-128 h-128 bg-champagne-light/40 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-lg h-128 bg-champagne-light/40 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto space-y-12">
         {/* Section Header */}
@@ -23,7 +23,7 @@ export default function ProcessSection() {
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-text-primary leading-tight font-normal">
             Our Two-Part Styling Methodology
           </h2>
-          
+
           <div className="gold-rule mx-auto" />
 
           <p className="font-sans text-base sm:text-lg text-text-secondary font-light leading-relaxed max-w-2xl mx-auto">
@@ -36,21 +36,19 @@ export default function ProcessSection() {
           <div className="inline-flex p-1.5 rounded-full bg-warm-white border border-border-main shadow-xs">
             <button
               onClick={() => setActiveTab("image-stylist")}
-              className={`px-6 py-3 rounded-full text-xs uppercase tracking-[0.16em] font-medium transition-all duration-300 ${
-                activeTab === "image-stylist"
+              className={`px-6 py-3 rounded-full text-xs uppercase tracking-[0.16em] font-medium transition-all duration-300 ${activeTab === "image-stylist"
                   ? "bg-text-primary text-silk shadow-md"
                   : "text-text-secondary hover:text-text-primary"
-              }`}
+                }`}
             >
               1. Image Stylist & Confidence Programs
             </button>
             <button
               onClick={() => setActiveTab("wedding")}
-              className={`px-6 py-3 rounded-full text-xs uppercase tracking-[0.16em] font-medium transition-all duration-300 ${
-                activeTab === "wedding"
+              className={`px-6 py-3 rounded-full text-xs uppercase tracking-[0.16em] font-medium transition-all duration-300 ${activeTab === "wedding"
                   ? "bg-text-primary text-silk shadow-md"
                   : "text-text-secondary hover:text-text-primary"
-              }`}
+                }`}
             >
               2. Wedding & Occasion Process
             </button>

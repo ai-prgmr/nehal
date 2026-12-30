@@ -69,6 +69,11 @@ export default function Footer() {
                 Festivals & Occasions
               </Link>
             </li>
+            <li className="pt-1">
+              <Link href="/celebrations" className="text-text-gold hover:text-text-primary transition-colors duration-200 font-medium">
+                All Celebration Collections →
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -79,23 +84,28 @@ export default function Footer() {
           </h4>
           <ul className="space-y-3 font-light text-sm">
             <li>
-              <Link href="/image-stylist#transformation" className="hover:text-text-primary transition-colors duration-200">
+              <Link href="/image-styling#transformation" className="hover:text-text-primary transition-colors duration-200">
                 Style Transformation
               </Link>
             </li>
             <li>
-              <Link href="/image-stylist#wardrobe" className="hover:text-text-primary transition-colors duration-200">
+              <Link href="/image-styling#wardrobe" className="hover:text-text-primary transition-colors duration-200">
                 Wardrobe Redesign
               </Link>
             </li>
             <li>
-              <Link href="/image-stylist#coaching" className="hover:text-text-primary transition-colors duration-200">
+              <Link href="/image-styling#coaching" className="hover:text-text-primary transition-colors duration-200">
                 Executive & Presence Styling
               </Link>
             </li>
             <li>
-              <Link href="/image-stylist#shopping" className="hover:text-text-primary transition-colors duration-200">
+              <Link href="/image-styling#shopping" className="hover:text-text-primary transition-colors duration-200">
                 Shopping Consulting
+              </Link>
+            </li>
+            <li className="pt-1">
+              <Link href="/image-styling" className="text-text-gold hover:text-text-primary transition-colors duration-200 font-medium">
+                All Styling Programs →
               </Link>
             </li>
           </ul>

@@ -6,15 +6,15 @@ import { Check, CheckCircle2, Loader2, Sparkles } from "lucide-react";
 export interface ConsultationFormProps {
   isModal?: boolean;
   onClose?: () => void;
-  defaultCategory?: "image-stylist" | "wedding" | "nri";
+  defaultCategory?: "image-styling" | "wedding" | "nri";
 }
 
 export default function ConsultationForm({
   isModal = false,
   onClose,
-  defaultCategory = "image-stylist",
+  defaultCategory = "image-styling",
 }: ConsultationFormProps) {
-  const [serviceType, setServiceType] = useState<"image-stylist" | "wedding" | "nri">(defaultCategory);
+  const [serviceType, setServiceType] = useState<"image-styling" | "wedding" | "nri">(defaultCategory);
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -56,6 +56,7 @@ export default function ConsultationForm({
     "Express Landing Fittings (India)",
     "Non-Indian Entourage Styling",
     "Destination Wedding Wardrobe",
+    "Trousseau Shopping"
   ];
 
   const handleToggleService = (service: string) => {
@@ -64,7 +65,7 @@ export default function ConsultationForm({
     );
   };
 
-  const handleCategoryChange = (category: "image-stylist" | "wedding" | "nri") => {
+  const handleCategoryChange = (category: "image-styling" | "wedding" | "nri") => {
     setServiceType(category);
     setSelectedServices([]); // reset pills on tab switch
   };
@@ -119,7 +120,7 @@ export default function ConsultationForm({
   }
 
   const currentPills =
-    serviceType === "image-stylist"
+    serviceType === "image-styling"
       ? imageStylistServices
       : serviceType === "wedding"
         ? weddingServices
@@ -133,13 +134,13 @@ export default function ConsultationForm({
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <button
             type="button"
-            onClick={() => handleCategoryChange("image-stylist")}
-            className={`p-3 rounded-lg border text-left transition-all cursor-pointer ${serviceType === "image-stylist"
-                ? "border-text-gold bg-pearl ring-1 ring-text-gold text-text-primary font-medium shadow-xs"
-                : "border-border-soft bg-silk text-text-secondary hover:border-border-main hover:bg-white"
+            onClick={() => handleCategoryChange("image-styling")}
+            className={`p-3 rounded-lg border text-left transition-all cursor-pointer ${serviceType === "image-styling"
+              ? "border-text-gold bg-pearl ring-1 ring-text-gold text-text-primary font-medium shadow-xs"
+              : "border-border-soft bg-silk text-text-secondary hover:border-border-main hover:bg-white"
               }`}
           >
-            <div className="text-xs uppercase tracking-wider font-semibold">1. Image Stylist</div>
+            <div className="text-xs uppercase tracking-wider font-semibold">1. Image Styling</div>
             <div className="text-[10px] text-text-muted mt-0.5 leading-snug">Personal Presence & Wardrobe</div>
           </button>
 
@@ -147,8 +148,8 @@ export default function ConsultationForm({
             type="button"
             onClick={() => handleCategoryChange("wedding")}
             className={`p-3 rounded-lg border text-left transition-all cursor-pointer ${serviceType === "wedding"
-                ? "border-text-gold bg-pearl ring-1 ring-text-gold text-text-primary font-medium shadow-xs"
-                : "border-border-soft bg-silk text-text-secondary hover:border-border-main hover:bg-white"
+              ? "border-text-gold bg-pearl ring-1 ring-text-gold text-text-primary font-medium shadow-xs"
+              : "border-border-soft bg-silk text-text-secondary hover:border-border-main hover:bg-white"
               }`}
           >
             <div className="text-xs uppercase tracking-wider font-semibold">2. Wedding Styling</div>
@@ -159,11 +160,11 @@ export default function ConsultationForm({
             type="button"
             onClick={() => handleCategoryChange("nri")}
             className={`p-3 rounded-lg border text-left transition-all cursor-pointer ${serviceType === "nri"
-                ? "border-text-gold bg-pearl ring-1 ring-text-gold text-text-primary font-medium shadow-xs"
-                : "border-border-soft bg-silk text-text-secondary hover:border-border-main hover:bg-white"
+              ? "border-text-gold bg-pearl ring-1 ring-text-gold text-text-primary font-medium shadow-xs"
+              : "border-border-soft bg-silk text-text-secondary hover:border-border-main hover:bg-white"
               }`}
           >
-            <div className="text-xs uppercase tracking-wider font-semibold">3. NRI Stylist</div>
+            <div className="text-xs uppercase tracking-wider font-semibold">3. NRI Styling</div>
             <div className="text-[10px] text-text-muted mt-0.5 leading-snug">Time-Zone & Global Friends</div>
           </button>
         </div>
@@ -173,7 +174,7 @@ export default function ConsultationForm({
       <div className="p-4 rounded-xl bg-pearl border border-border-main space-y-3">
         <div className="flex items-center justify-between">
           <label className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.14em] text-text-primary">
-            {serviceType === "image-stylist"
+            {serviceType === "image-styling"
               ? "Select Services & Need Types (Select Multiple)"
               : serviceType === "wedding"
                 ? "Select Wedding Services & Ceremonies (Select Multiple)"
@@ -195,8 +196,8 @@ export default function ConsultationForm({
                 type="button"
                 onClick={() => handleToggleService(pill)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs transition-all duration-200 cursor-pointer ${isSelected
-                    ? "bg-text-primary text-silk font-medium shadow-xs ring-1 ring-text-primary"
-                    : "bg-silk text-text-secondary border border-border-main hover:border-text-gold hover:text-text-primary hover:bg-white"
+                  ? "bg-text-primary text-silk font-medium shadow-xs ring-1 ring-text-primary"
+                  : "bg-silk text-text-secondary border border-border-main hover:border-text-gold hover:text-text-primary hover:bg-white"
                   }`}
               >
                 {isSelected ? (
@@ -303,7 +304,7 @@ export default function ConsultationForm({
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           placeholder={
-            serviceType === "image-stylist"
+            serviceType === "image-styling"
               ? "Share your daily or executive wardrobe goals, posture/confidence focus, or specific questions..."
               : serviceType === "wedding"
                 ? "Share your wedding dates, ceremony locations, bridal/groom color palette, or trousseau details..."
